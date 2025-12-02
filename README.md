@@ -31,6 +31,3 @@ Furman Goose Gamble is a simple, choice-driven Python game where players make de
 - **Roman Ditraglia**
 - AI Tools Used: ChatGPT (OpenAI)
 - Additional thanks to Furman University’s geese for inspiration
-
-
-67 test
