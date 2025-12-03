@@ -1,29 +1,36 @@
-# Furman Goose Gamble
+## Goose Lake Gamble
 
-A fun probability-based mini-game where you must guide a Furman goose safely across the lake without getting eaten.
+A simple emoji-based gambling game where a goose attempts to cross a dangerous lake. Survive each step to multiply your wager!
 
 ## Project Overview
 
-Furman Goose Gamble is a simple, choice-driven Python game where players make decisions to help a goose cross the lake. Each choice carries different probabilities of success or danger, making every run unpredictable and replayable. The goal is to survive the crossing while avoiding predators, obstacles, and random events.
+Goose Lake Gamble is a lightweight, terminal-based gambling mini-game inspired by online “crash” and “crossing” games. The player enters a wager, then decides to either risk another step across the lake or cash out before drowning. Each successful step increases the payout multiplier, but every move carries a chance of instant loss. This project demonstrates randomness, terminal animation, game state management, and user interaction in Python.
 
 ## Features
 
-- Core gameplay where players choose paths/actions to move their goose across the lake
-- Hidden probability system determining success or failure of each decision
-- Win/loss tracking so players can see how many geese survived
-- Optional bonus features such as difficulty modes or special goose skins (if time permits)
+-Wager-based gameplay — Enter a dollar amount and risk it step-by-step
+
+-Emoji game board — Goose crossing a water-filled lake rendered entirely with emojis
+
+-Increasing multiplier — Earn +15% more for each successful step
+
+-Death animation — Fun terminal animation when the goose drowns
+
+-Cash-out mechanic — Take your winnings or risk it all
 
 ## Installation
 
-1. Clone this repository  
-2. Ensure Python 3.x is installed on your computer  
-3. (Optional) Create and activate a virtual environment
+-Clone this repository
+-Ensure Python 3.x is installed
+-No additional packages are required — the game runs with pure Python
 
 ## Usage
 
 1. Run `python main.py`
-2. Follow the on-screen instructions to make decisions for your goose
-3. Try to reach the opposite side of the lake without being eaten by predators or hit by random events
+2. Enter your wager when prompted
+3. Press ENTER to move forward across the lake
+4. Type C and press ENTER to cash out safely
+5. Survive all steps to win the maximum payout!
 
 ## Credits
 
