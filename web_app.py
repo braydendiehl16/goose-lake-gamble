@@ -26,7 +26,7 @@ INDEX_HTML = """
 <html>
 <head>
 <meta charset="utf-8">
-<title>Goose Gamble</title>
+<title>Goose Lake Gamble</title>
 
 <style>
 /* ======== GLOBAL STYLE ======== */
