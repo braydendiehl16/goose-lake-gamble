@@ -10,3 +10,12 @@ STEP_START_MULT = 1.2
 STEP_GROW = 1.2
 STEP_SURVIVAL_ODDS = 0.7
 
+def make_pads():
+    pads = []
+    cur = STEP_START_MULT
+    for _ in range(FIXED_STEPS):
+        pads.append(round(cur, 4))
+        cur *= STEP_GROW
+    return pads
+
+PADS = make_pads()
