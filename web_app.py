@@ -408,3 +408,64 @@ updateBalance();
 </body>
 </html>
 """
+@app.route('/')
+def index():
+    if 'balance' not in session:
+        session['balance']=0.0
+    return render_template_string(INDEX_HTML,pads=PADS)
+@app.route('/deposit',methods=['POST'])
+def deposit():
+    data=request.get_json() or {}
+    amount=float(data.get('amount',0))
+    if amount<=0: return jsonify(ok=False,error="Invalid deposit")
+    session['balance']=round(session.get('balance',0)+amount,2)
+    return jsonify(ok=True,balance=session['balance'])
+
+@app.route('/start',methods=['POST'])
+def start():
+    data=request.get_json() or {}
+    stake=float(data.get('stake',0))
+    if stake<=0: return jsonify(ok=False,error="Invalid stake")
+    balance=session.get('balance',0)
+    if stake>balance: return jsonify(ok=False,error="Insufficient balance")
+    rnd=random.Random()
+    sequence=[rnd.random()<STEP_SURVIVAL_ODDS for _ in range(FIXED_STEPS)]
+    session['balance']=round(balance-stake,2)
+    session['game']={'stake':round(stake,2),'step':0,'cur_mult':1.0,'sequence':sequence}
+    return jsonify(ok=True,stake=round(stake,2),sequence=sequence,balance=session['balance'])
+
+@app.route('/move',methods=['POST'])
+def move():
+    g=session.get('game')
+    if not g: return jsonify(ok=False)
+    idx=g['step']
+    if idx>=FIXED_STEPS: return jsonify(ok=False)
+    success=g['sequence'][idx]
+    if success:
+        g['step']+=1
+        g['cur_mult']*=STEP_GROW
+        finished=g['step']>=FIXED_STEPS
+        payout=round(g['stake']*g['cur_mult'],2) if finished else 0
+        if finished:
+            session['balance']+=payout
+            session.pop('game',None)
+        else:
+            session['game']=g
+        return jsonify(ok=True,result='win',step=g['step'],curMult=g['cur_mult'],finished=finished,payout=payout)
+    else:
+        session.pop('game',None)
+        return jsonify(ok=True,result='bust',step=g['step']+1)
+
+@app.route('/cashout',methods=['POST'])
+def cashout():
+    g=session.get('game')
+    if not g: return jsonify(ok=False)
+    payout=round(g['stake']*g['cur_mult'],2)
+    session['balance']+=payout
+    session.pop('game',None)
+    return jsonify(ok=True,payout=payout,step=g['step'])
+
+if __name__=="__main__":
+    app.run(debug=True)
+
+
