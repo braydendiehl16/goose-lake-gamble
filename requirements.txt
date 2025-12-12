@@ -1,0 +1,2 @@
+# Requires Flask; uses Python standard library modules (random, time, os)
+# Flask is needed to run the web app interface
