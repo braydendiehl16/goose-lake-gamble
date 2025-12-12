@@ -160,7 +160,7 @@ button:disabled {
 <body>
 <div class="container">
 
-<h1>🪿 Goose Gamble</h1>
+<h1>🪿 Goose Lake Gamble</h1>
 
 <div style="margin-bottom:10px;">
   <b>Deposit:</b>
