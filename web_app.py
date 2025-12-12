@@ -468,4 +468,4 @@ def cashout():
 if __name__=="__main__":
     app.run(debug=True)
 
-
+#Goose lake gamble web app complete!
